@@ -1,0 +1,78 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile and role information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "role": { "type": "string", "enum": ["admin", "user"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Lead": {
+      "title": "Lead",
+      "description": "Business lead found on Google Maps",
+      "type": "object",
+      "properties": {
+        "business_name": { "type": "string" },
+        "category": { "type": "string" },
+        "city": { "type": "string" },
+        "rating": { "type": "number" },
+        "status": { "type": "string", "enum": ["found", "pending_review", "approved", "sent", "replied"] },
+        "phone": { "type": "string" },
+        "website": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["business_name", "status", "ownerUid"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Outreach message for a lead",
+      "type": "object",
+      "properties": {
+        "leadId": { "type": "string" },
+        "content": { "type": "string" },
+        "status": { "type": "string", "enum": ["draft", "approved", "sent"] },
+        "type": { "type": "string", "enum": ["email", "whatsapp"] },
+        "ownerUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["leadId", "content", "status", "type", "ownerUid"]
+    },
+    "Portfolio": {
+      "title": "Portfolio",
+      "description": "Uploaded files or Canva links",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "url": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "url", "ownerUid"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/leads/{leadId}": {
+      "schema": "Lead",
+      "description": "Lead records"
+    },
+    "/messages/{messageId}": {
+      "schema": "Message",
+      "description": "Outreach messages"
+    },
+    "/portfolios/{portfolioId}": {
+      "schema": "Portfolio",
+      "description": "Portfolio items"
+    }
+  }
+}
